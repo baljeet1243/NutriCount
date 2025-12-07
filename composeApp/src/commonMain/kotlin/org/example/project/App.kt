@@ -5,6 +5,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,12 +18,39 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 @Preview
 fun App() {
     MaterialTheme {
-        NutriCountScreen()
+        AppScaffold()
     }
 }
 
 @Composable
-fun NutriCountScreen() {
+fun AppScaffold() {
+    var showProfile by remember { mutableStateOf(false) }
+    var profile by remember { mutableStateOf(UserProfile.empty()) }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("NutriCount") },
+                actions = {
+                    IconButton(onClick = { showProfile = !showProfile }) {
+                        Icon(Icons.Default.Person, contentDescription = "Profile")
+                    }
+                }
+            )
+        }
+    ) { innerPadding ->
+        Box(modifier = Modifier.padding(innerPadding)) {
+            if (showProfile) {
+                ProfileScreen(profile = profile, onProfileSave = { profile = it; showProfile = false })
+            } else {
+                NutriCountScreen(profile = profile)
+            }
+        }
+    }
+}
+
+@Composable
+fun NutriCountScreen(profile: UserProfile = UserProfile.empty()) {
     // State Variables
     var weight by remember { mutableStateOf("") }
     var height by remember { mutableStateOf("") }
@@ -30,6 +59,16 @@ fun NutriCountScreen() {
     var selectedActivity by remember { mutableStateOf(ActivityLevel.SEDENTARY) }
     var result by remember { mutableStateOf<NutriResult?>(null) }
 
+    // Initialize from profile if present
+    LaunchedEffect(profile) {
+        if (profile.name.isNotBlank()) {
+            weight = if (profile.weightKg > 0.0) profile.weightKg.toString() else weight
+            height = if (profile.heightCm > 0.0) profile.heightCm.toString() else height
+            age = if (profile.age > 0) profile.age.toString() else age
+            isMale = profile.gender == Gender.MALE
+            selectedActivity = profile.activity
+        }
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
