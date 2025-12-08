@@ -41,14 +41,15 @@ kotlin {
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
-            // Samsung Health SDK
-            implementation("com.samsung.android.sdk:health-data:1.5.0")
+            // Samsung Health SDK - commented out as it requires special setup
+            // implementation("com.samsung.android.sdk:health-data:1.5.0")
         }
         commonMain.dependencies {
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material)
             implementation(compose.material3)
+            implementation(compose.materialIconsExtended)
             implementation(compose.ui)
             implementation(compose.components.resources)
             implementation(compose.components.uiToolingPreview)

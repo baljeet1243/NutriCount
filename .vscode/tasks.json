@@ -1,0 +1,45 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Android APK",
+			"type": "shell",
+			"command": ".\\gradlew.bat :composeApp:assembleDebug",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build",
+			"presentation": {
+				"reveal": "always",
+				"panel": "new"
+			}
+		},
+		{
+			"label": "Build and Install Android App",
+			"type": "shell",
+			"command": ".\\gradlew.bat :composeApp:installDebug",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run Android Version",
+			"type": "shell",
+			"command": "$emulator = \"$env:LOCALAPPDATA\\Android\\Sdk\\emulator\\emulator.exe\"; $adb = \"$env:LOCALAPPDATA\\Android\\Sdk\\platform-tools\\adb.exe\"; Start-Process -FilePath $emulator -ArgumentList '-avd', 'Medium_Phone_API_36.1' -WindowStyle Normal; Write-Host 'Waiting for emulator to boot...'; Start-Sleep -Seconds 25; & $adb wait-for-device; Write-Host 'Emulator ready! Installing app...'; .\\gradlew.bat :composeApp:installDebug; Write-Host 'Launching app...'; & $adb shell am start -n org.example.project/.MainActivity",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build",
+			"presentation": {
+				"reveal": "always",
+				"panel": "new"
+			}
+		},
+		{
+			"label": "Run Web App (Wasm)",
+			"type": "shell",
+			"command": ".\\gradlew.bat :composeApp:wasmJsBrowserDevelopmentRun",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
